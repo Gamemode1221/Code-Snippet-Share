@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: community-server
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: dummy-google-id
+            client-secret: dummy-google-secret
+            scope:
+              - email
+              - profile
+          kakao:
+            client-id: dummy-kakao-id
+            client-secret: dummy-kakao-secret
+            client-authentication-method: client_secret_post
+            is-client-name: Kakao
+            scope:
+              - profile_nickname
+              - account_email
+            redirect-uri: "http://localhost:8080/login/oauth2/code/kakao"
+            authorization-grant-type: authorization_code
+        provider:
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+    org.springframework.web: INFO
